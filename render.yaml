@@ -1,0 +1,16 @@
+# Render Blueprint: New > Blueprint, pick this repo. Render asks for DATABASE_URL (a PostgreSQL
+# connection string, e.g. from Neon) and generates ADMIN_TOKEN itself; read it under Environment.
+services:
+  - type: web
+    name: uptime-desk
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: SEED_DEMO
+        value: "true"
