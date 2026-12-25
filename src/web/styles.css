@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f6f3, #101815);
+  --text: light-dark(#17231f, #e3ebe6);
+  --muted: light-dark(#56645e, #9aaba3);
+  --line: light-dark(#d3dbd5, #2b3933);
+  --up: light-dark(#17714c, #6fd6a4);
+  --down: light-dark(#b3261e, #ff9b8f);
+  font: 16px/1.5 ui-sans-serif, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--up); outline-offset: 2px; }
+
+.page { max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.brand { font-weight: 600; color: var(--muted); }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.1; letter-spacing: -0.03em; margin: 2.5rem 0 1rem; }
+h1.up, .state.up { color: var(--up); }
+h1.down, .state.down, [role='alert'] { color: var(--down); }
+section { margin-top: 3rem; }
+h2 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+.muted, dt, time, .monitor-name a, .state.unknown, .state.paused { color: var(--muted); }
+
+.monitor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem 1.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+}
+.monitor h3 { font-size: 1.125rem; }
+.monitor-name a { font-size: 0.875rem; overflow-wrap: anywhere; }
+.state { font-weight: 600; }
+
+/* Bar height is response time, colour is the result. */
+.history { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 3px; height: 2.75rem; }
+.history i { flex: 1; border-radius: 2px; background: var(--up); }
+.history .failed { background: var(--down); }
+.history .empty { height: 4px; background: var(--line); }
+
+dl { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; font-variant-numeric: tabular-nums; }
+dl div { display: flex; gap: 0.5rem; }
+dd { font-weight: 600; }
+
+.incidents li {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.2fr auto;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.admin { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.admin summary { font-weight: 600; cursor: pointer; min-height: 2.75rem; }
+.admin label { display: grid; gap: 0.25rem; flex: 1 1 14rem; }
+.admin form { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 1rem 0; }
+.admin li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.5rem 0; }
+.admin li span { flex: 1 1 12rem; }
+input, button { font: inherit; color: inherit; min-height: 2.75rem; padding: 0 0.875rem; border: 1px solid var(--muted); border-radius: 6px; background: transparent; }
+button { cursor: pointer; }
+button:hover { border-color: var(--text); }
+
+@media (max-width: 40rem) {
+  .incidents li { grid-template-columns: 1fr auto; }
+  .history { gap: 2px; }
+  .admin li span { flex-basis: 100%; }
+}

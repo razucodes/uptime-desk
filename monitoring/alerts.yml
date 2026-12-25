@@ -1,0 +1,14 @@
+groups:
+  - name: uptime-desk
+    rules:
+      - alert: ServiceDown
+        expr: uptime_monitor_up == 0
+        for: 1m
+        annotations:
+          summary: "{{ $labels.monitor }} is down"
+      # The watcher needs watching too: no checks at all means it has stopped.
+      - alert: ChecksStopped
+        expr: sum(rate(uptime_checks_total[5m])) == 0
+        for: 5m
+        annotations:
+          summary: "Uptime Desk has stopped running checks"
